@@ -1,2 +1,2 @@
 # english-fun-zone
-G5 English tice
+G5 English practice
