@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#dff3ff">
+<title>English Fun Zone | Grade 5</title>
+<style>
+:root{--navy:#203c66;--blue:#bfe6fb;--mint:#c9f1df;--yellow:#ffe58b;--coral:#ff9d91;--paper:#f7fbff;--ink:#24344b;--muted:#68788e;--line:#e4edf5;--shadow:0 12px 35px #27466b12}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:ui-rounded,"Trebuchet MS",Arial,sans-serif;line-height:1.55}
+header{background:linear-gradient(120deg,#dff3ff,#fff3c8);padding:30px 18px 24px;text-align:center;border-bottom:1px solid #e7eff5}
+.wrap{width:min(960px,calc(100% - 28px));margin:auto}
+.brand{display:inline-block;background:white;color:#42749c;border-radius:30px;padding:5px 14px;font-size:.78rem;font-weight:800;letter-spacing:.08em}
+h1{color:var(--navy);font-size:clamp(2rem,6vw,3.3rem);line-height:1.08;margin:14px 0 8px}
+header p{margin:0;color:#54708b;font-size:1.05rem}
+main{padding:24px 0 60px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}
+.tab{border:0;border-radius:14px;padding:12px 18px;font-weight:800;font-size:1rem;background:white;color:var(--navy);box-shadow:var(--shadow);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--navy);color:white}
+.panel{display:none}.panel.active{display:block}
+.intro,.card,.quiz-card,.result{background:white;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,28px);box-shadow:var(--shadow)}
+.intro{margin-bottom:16px}.eyebrow{font-size:.78rem;font-weight:900;letter-spacing:.08em;color:#5682a5}
+h2{color:var(--navy);margin:4px 0 8px;font-size:1.65rem}h3{margin:0;color:var(--navy)}
+.muted{color:var(--muted)}.unit{display:inline-block;border-radius:20px;background:#e7f5ff;color:#3b7198;padding:4px 11px;font-size:.78rem;font-weight:800;margin-bottom:12px}
+.flash-area{max-width:700px;margin:18px auto}.flashcard{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(145deg,#eaf7ff,#f0fff7);border:2px dashed #c4dfed;border-radius:24px;padding:28px;cursor:pointer;user-select:none}
+.flashcard .qtag{font-weight:900;color:#e17c70;letter-spacing:.1em;font-size:.8rem}.flashcard .prompt{font-size:clamp(1.35rem,4vw,2rem);font-weight:800;color:var(--navy);margin:18px 0}.answer{font-size:1.35rem;font-weight:700;color:#237b5b}.hint{font-size:.9rem;color:var(--muted);margin-top:14px}
+.controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{font:inherit}.action{border:0;border-radius:12px;padding:11px 17px;font-weight:800;cursor:pointer;background:#e8f4fc;color:var(--navy)}.action.primary{background:var(--navy);color:white}.action:disabled{opacity:.4;cursor:not-allowed}
+.progress{height:9px;border-radius:10px;background:#edf2f6;overflow:hidden;margin-top:16px}.progress span{height:100%;display:block;background:#80d3b0;width:0;transition:width .2s}
+.quiz-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.pill{background:#fff2bf;border-radius:20px;padding:6px 12px;font-weight:800;color:#775e16;font-size:.88rem}
+.question{font-size:clamp(1.25rem,3vw,1.75rem);font-weight:800;color:var(--navy);margin:14px 0 20px}
+.options{display:grid;gap:11px}.option{width:100%;text-align:left;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:white;color:var(--ink);font-size:1rem;font-weight:650;cursor:pointer}
+.option:hover:not(:disabled){border-color:#8fc7e8;background:#f5fbff}.option:disabled{cursor:default}.option.correct{border-color:#64c69b;background:#edfff5}.option.wrong{border-color:#f29b91;background:#fff2f0}
+.feedback{min-height:32px;margin:14px 0 0;font-weight:800}.feedback.good{color:#21845b}.feedback.bad{color:#c45e53}
+.result{text-align:center;max-width:620px;margin:20px auto}.score{font-size:3rem;color:#21845b;font-weight:900;line-height:1.2}
+footer{text-align:center;color:#8291a2;padding:20px;font-size:.85rem}
+@media(max-width:520px){.tab{flex:1;padding:11px 8px;font-size:.9rem}.controls .action{flex:1}.flashcard{min-height:240px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand">GLOBAL SUCCESS 5 · UNITS 1–9</div>
+<h1>English Fun Zone 🌟</h1>
+<p>Learn, practise and shine!</p>
+</div></header>
+<main class="wrap">
+<nav class="tabs" aria-label="Learning sections">
+<button class="tab" aria-selected="true" data-tab="flash">🃏 Flashcards</button>
+<button class="tab" aria-selected="false" data-tab="quiz">✏️ Multiple Choice</button>
+</nav>
+
+<section id="flash" class="panel active">
+<div class="intro"><div class="eyebrow">PART 1 · REVIEW</div><h2>Flashcards</h2><p class="muted">Read the question and say your answer out loud. Then flip the card to check the suggested answer. This part does not count points.</p></div>
+<div class="flash-area">
+<div class="quiz-top"><span class="pill" id="flashUnit">UNIT 1</span><strong id="flashCount">1 / 20</strong></div>
+<div class="flashcard" id="flashCard" role="button" tabindex="0" aria-label="Flip flashcard">
+<div class="qtag" id="flashTag">QUESTION</div><div class="prompt" id="flashPrompt"></div><div class="hint" id="flashHint">Think of your answer, then tap to flip!</div>
+</div>
+<div class="controls">
+<button class="action" id="prev">← Previous</button><button class="action primary" id="flip">Show answer</button><button class="action" id="next">Next →</button>
+<button class="action" id="shuffle">🔀 Shuffle</button>
+</div><div class="progress"><span id="flashProgress"></span></div>
+</div>
+</section>
+
+<section id="quiz" class="panel">
+<div class="intro"><div class="eyebrow">PART 2 · PRACTICE</div><h2>Multiple Choice</h2><p class="muted">Choose the best answer for each question. Each correct answer earns 1 point. Your score will appear at the end.</p></div>
+<div class="quiz-card" id="quizCard">
+<div class="quiz-top"><span class="pill" id="quizUnit">UNIT 1</span><strong id="quizCount">Question 1 / 20</strong><strong>⭐ <span id="liveScore">0</span> points</strong></div>
+<div class="progress"><span id="quizProgress"></span></div>
+<div class="question" id="quizQuestion"></div>
+<div class="options" id="options"></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="controls"><button class="action primary" id="quizNext" disabled>Next question →</button></div>
+</div>
+<div class="result" id="result" hidden>
+<div class="eyebrow">YOUR RESULT</div><h2>Great job! 🎉</h2><div class="score" id="finalScore">0 / 20</div><p id="resultMessage"></p>
+<button class="action primary" id="retry">Try again</button>
+</div>
+</section>
+</main>
+<footer>Keep practising every day! 💛 · Global Success 5</footer>
+<script>
+const cards = [
+{u:1,q:"Can you tell me about yourself?",a:"My name is _____. I’m in Class 5A. I live in the countryside / city."},
+{u:1,q:"What’s your favourite colour / food?",a:"It’s pink. / It’s a sandwich."},
+{u:2,q:"Do you live in this house / that flat?",a:"Yes, I do. / No, I don’t."},
+{u:2,q:"What’s your address?",a:"It’s 65 Le Loi Street."},
+{u:3,q:"What nationality is he?",a:"He’s Australian."},
+{u:3,q:"What’s he / she like?",a:"He’s friendly. / She’s helpful and clever."},
+{u:4,q:"What do you like doing in your free time?",a:"I like watering the flowers."},
+{u:4,q:"What do you do at the weekend?",a:"I always read stories."},
+{u:5,q:"What would you like to be in the future?",a:"I’d like to be a firefighter."},
+{u:5,q:"Why would you like to be a teacher?",a:"Because I’d like to teach children."},
+{u:6,q:"Where’s the library?",a:"It’s on the ground floor."},
+{u:6,q:"Could you tell me the way to the computer room, please?",a:"Go upstairs and turn left."},
+{u:7,q:"What school activity does she like?",a:"She likes doing projects."},
+{u:7,q:"Why does she like playing games?",a:"Because she thinks it’s fun."},
+{u:7,q:"Why does he like doing projects?",a:"Because he thinks it’s good for group work."},
+{u:8,q:"Where are the balls?",a:"They’re beside the table."},
+{u:8,q:"Whose glue stick is this?",a:"It’s Mai’s."},
+{u:9,q:"Where were you yesterday?",a:"We were at the aquarium."},
+{u:9,q:"What did you do at the campsite?",a:"We listened to music."},
+{u:9,q:"Was Linda in Can Tho last year?",a:"No, she wasn’t."}
+];
+let flashOrder=[...cards.keys()], fi=0, flipped=false;
+const $=id=>document.getElementById(id);
+function renderFlash(){
+ const c=cards[flashOrder[fi]]; $("flashUnit").textContent="UNIT "+c.u;$("flashCount").textContent=(fi+1)+" / "+cards.length;
+ $("flashTag").textContent=flipped?"SUGGESTED ANSWER":"QUESTION";$("flashPrompt").textContent=flipped?c.a:c.q;
+ $("flashHint").textContent=flipped?"Read the answer aloud and practise!":"Think of your answer, then tap to flip!";
+ $("flip").textContent=flipped?"Show question":"Show answer";$("flashProgress").style.width=((fi+1)/cards.length*100)+"%";
+ $("prev").disabled=fi===0;$("next").disabled=fi===cards.length-1;
+}
+function flip(){flipped=!flipped;renderFlash()}
+$("flashCard").addEventListener("click",flip);$("flashCard").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}});
+$("flip").onclick=flip;$("prev").onclick=()=>{fi--;flipped=false;renderFlash()};$("next").onclick=()=>{fi++;flipped=false;renderFlash()};
+$("shuffle").onclick=()=>{for(let i=flashOrder.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[flashOrder[i],flashOrder[j]]=[flashOrder[j],flashOrder[i]]}fi=0;flipped=false;renderFlash()};
+
+let quizOrder=[], qi=0, score=0, answered=false;
+function makeQuiz(){quizOrder=[...cards.keys()];for(let i=quizOrder.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[quizOrder[i],quizOrder[j]]=[quizOrder[j],quizOrder[i]]}qi=0;score=0;answered=false;$("quizCard").hidden=false;$("result").hidden=true;renderQuiz()}
+function makeOptions(index){
+ const correct=cards[index].a;
+ const pool=cards.filter((c,i)=>i!==index).map(c=>c.a);
+ const distractors=[];while(distractors.length<3){let v=pool[Math.floor(Math.random()*pool.length)];if(!distractors.includes(v)&&v!==correct)distractors.push(v)}
+ const arr=[correct,...distractors];for(let i=arr.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr;
+}
+let currentCorrect="";
+function renderQuiz(){
+ answered=false;const c=cards[quizOrder[qi]];currentCorrect=c.a;
+ $("quizUnit").textContent="UNIT "+c.u;$("quizCount").textContent=`Question ${qi+1} / ${cards.length}`;$("liveScore").textContent=score;
+ $("quizQuestion").textContent=c.q;$("quizProgress").style.width=(qi/cards.length*100)+"%";$("feedback").textContent="";$("feedback").className="feedback";$("quizNext").disabled=true;$("quizNext").textContent=qi===cards.length-1?"See my result":"Next question →";
+ const options=$("options");options.innerHTML="";
+ makeOptions(quizOrder[qi]).forEach((answer,i)=>{const b=document.createElement("button");b.className="option";b.textContent=String.fromCharCode(65+i)+". "+answer;b.onclick=()=>choose(b,answer);options.appendChild(b)});
+}
+function choose(button,answer){
+ if(answered)return;answered=true;const correct=answer===currentCorrect;if(correct)score++;
+ [...$("options").children].forEach(b=>{b.disabled=true;if(b.textContent.slice(3)===currentCorrect)b.classList.add("correct")});
+ if(!correct)button.classList.add("wrong");
+ $("feedback").textContent=correct?"✓ Correct! Well done!":"Not quite. The correct answer is: "+currentCorrect;
+ $("feedback").className="feedback "+(correct?"good":"bad");$("liveScore").textContent=score;$("quizNext").disabled=false;
+}
+$("quizNext").onclick=()=>{if(!answered)return;if(qi<cards.length-1){qi++;renderQuiz()}else showResult()};
+function showResult(){
+ $("quizCard").hidden=true;$("result").hidden=false;$("finalScore").textContent=score+" / "+cards.length;
+ $("resultMessage").textContent=score>=18?"Excellent! You are an English star!":score>=14?"Very good! Keep practising!":score>=10?"Good try! Practise again and you’ll improve!":"Keep learning! You can do it!";
+}
+$("retry").onclick=makeQuiz;
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected","false"));document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));b.setAttribute("aria-selected","true");$(b.dataset.tab).classList.add("active")});
+renderFlash();makeQuiz();
+</script>
+</body></html>
